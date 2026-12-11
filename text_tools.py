@@ -27,3 +27,21 @@ def slugify(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text)
     ascii_text = decomposed.encode("ascii", "ignore").decode("ascii")
     return NON_ALPHANUMERIC_PATTERN.sub(SEPARATOR, ascii_text.lower()).strip(SEPARATOR)
+
+
+def count_words(text: str) -> int:
+    """Count the words of a text, separated by whitespace.
+
+    Args:
+        text: Text whose words are counted.
+
+    Returns:
+        The number of whitespace-separated words; zero if the text is empty
+        or contains only whitespace.
+
+    Raises:
+        TypeError: If ``text`` is not a string.
+    """
+    if not isinstance(text, str):
+        raise TypeError(NON_STRING_MESSAGE)
+    return len(text.split())
